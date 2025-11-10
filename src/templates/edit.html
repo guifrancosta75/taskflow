@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Editar Tarefa</h3>
+<form method="post">
+  {{ form.hidden_tag() }}
+  {{ form.title.label }} {{ form.title() }}<br><br>
+  {{ form.description.label }} {{ form.description() }}<br><br>
+  {{ form.status.label }} {{ form.status() }}<br><br>
+  {{ form.priority.label }} {{ form.priority() }}<br><br>
+  {{ form.submit() }}
+</form>
+{% endblock %}

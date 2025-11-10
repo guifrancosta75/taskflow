@@ -1,0 +1,5 @@
+Flask==2.2.5
+Flask-WTF==1.1.1
+pytest==7.4.0
+pytest-flask==1.2.0
+SQLAlchemy==1.4.48

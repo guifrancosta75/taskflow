@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="{{ url_for('create') }}" class="button">Criar Tarefa</a>
+<table>
+  <thead>
+    <tr><th>ID</th><th>Título</th><th>Prioridade</th><th>Status</th><th>Ações</th></tr>
+  </thead>
+  <tbody>
+    {% for t in tasks %}
+    <tr>
+      <td>{{ t.id }}</td>
+      <td>{{ t.title }}</td>
+      <td>{{ t.priority }}</td>
+      <td>{{ t.status }}</td>
+      <td>
+        <a href="{{ url_for('edit', task_id=t.id) }}">Editar</a>
+        <form action="{{ url_for('delete', task_id=t.id) }}" method="post" style="display:inline">
+          <button type="submit">Excluir</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">Nenhuma tarefa cadastrada</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
